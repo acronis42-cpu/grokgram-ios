@@ -1,0 +1,39 @@
+name: GrokGram IPA
+on: workflow_dispatch
+
+jobs:
+  ipa:
+    runs-on: xcode-27
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get sources
+        run: |
+          df -h /
+          git clone --depth 1 --branch O11 --recurse-submodules --shallow-submodules \
+            https://github.com/owpengram/owpengram-ios.git /Users/Shared/telegram-ios
+
+      - name: Rebrand
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q pillow
+          /tmp/venv/bin/python grok/rebrand.py /Users/Shared/telegram-ios
+
+      - name: Build
+        working-directory: /Users/Shared/telegram-ios
+        run: |
+          python3 build-system/Make/ImportCertificates.py --path build-system/fake-codesigning/certs
+          python3 -u build-system/Make/Make.py --overrideXcodeVersion \
+            --cacheDir "$HOME/bazel-cache" \
+            build \
+            --configurationPath=build-system/appstore-configuration.json \
+            --codesigningInformationPath=build-system/fake-codesigning \
+            --configuration=release_arm64 \
+            --buildNumber=1 \
+            --outputBuildArtifactsPath="$RUNNER_TEMP/out"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GrokGram-ipa
+          path: ${{ runner.temp }}/out/Telegram.ipa
