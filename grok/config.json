@@ -1,6 +1,6 @@
 {
-  "name": "GrokGram",
-  "host": "31.77.11.12",
-  "port": 2398,
-  "rsa_public_key": ""
+    "name":  "GrokGram",
+    "host":  "grokgram.xyz",
+    "port":  2398,
+    "rsa_public_key":  ""
 }
