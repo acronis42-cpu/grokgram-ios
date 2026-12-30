@@ -2,5 +2,5 @@
     "name":  "GrokGram",
     "host":  "grokgram.xyz",
     "port":  2398,
-    "rsa_public_key":  ""
+    "rsa_public_key":  "-----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEAvs5FClgYQ0dnNQe0iNqhkBdxVhdsk86V1WSzpBaSAAnh+V349MOh\n2u4Atd4gZ3pIwz19VbG/UNWNiqxF6fRKqNTt9QZVeSTF0I1CYDS7ZgcjbdidkBM/\nG+N2wywmQ07e6FOdyr+76kvg4YjJWG+t/npHf99WfRCagpTCE4YhljBEFPoXbtYm\nC4doirPvZnLhxfe/or9lRB0t2bw1knolDYwYZ9R+wbol83dwp61cX0+HWVJYWXoc\nz34PbfMf0LTceBzU4iOAFebdtfTWmAgghQb8mybfe/G7wNjczF0fmeKZGBl2rxS2\notWO3eBmdfq8+wGoMhmyspSTgO001ENKdQIDAQAB\n-----END RSA PUBLIC KEY-----"
 }
