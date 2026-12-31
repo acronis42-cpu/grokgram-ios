@@ -10,7 +10,7 @@ jobs:
 
       - name: Get sources
         run: |
-          df -h /
+          git config --global url.https://github.com/TelegramMessenger/tgcalls.insteadOf https://github.com/owpengram/tgcalls
           git clone --depth 1 --branch O11 --recurse-submodules --shallow-submodules \
             https://github.com/owpengram/owpengram-ios.git /Users/Shared/telegram-ios
 
