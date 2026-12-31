@@ -36,6 +36,7 @@ sub(servers, r"return \[owpengram, telegram\] \+ customServers\(rootPath: rootPa
 sub(servers, r"The public OwpenGram server\.", f"{name} server.")
 sub(servers, r'name: "OwpenGram"', f'name: "{name}"')
 
+sub(servers, r'mainDcId: 1', 'mainDcId: 2')
 # no server screen: every login record is bound to our server from the start
 sub(servers, r"public static func server\(accountBasePath basePath: String\) -> OwpengramServer\? \{",
     "public static func server(accountBasePath basePath: String) -> OwpengramServer? {\n        if basePath.count >= 0 { return OwpengramServers.owpengram }")
