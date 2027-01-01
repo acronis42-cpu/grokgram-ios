@@ -80,3 +80,28 @@ glyph.save(icon / "Assets/glyph.png")
                 "translucency": {"enabled": False, "value": 0.5}}],
     "supported-platforms": {"circles": ["watchOS"], "squares": "shared"}}, indent=2))
 print("rebrand OK:", name, host, port)
+
+# welcome screen, first page: our icon instead of the OwpenGram logo animation
+import base64, io
+logo = Image.open(here / "icon.png").convert("RGBA").resize((420, 420), Image.LANCZOS)
+canvas = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+canvas.paste(logo, (46, 46), logo)
+buf = io.BytesIO()
+canvas.save(buf, "PNG", optimize=True)
+intro = "submodules/RMIntro/Sources/platform/ios/OwpgIntroIconView.m"
+sub(intro, r"    TLottieAnimation \*animation = \[self animationForPage:_page\];\n",
+    """    if (_page == 0) {
+        static UIImage *grokLogo = nil;
+        if (grokLogo == nil) {
+            NSData *data = [[NSData alloc] initWithBase64EncodedString:@"%s" options:0];
+            grokLogo = [UIImage imageWithData:data];
+        }
+        [CATransaction begin];
+        [CATransaction setDisableActions:true];
+        _contentLayer.contents = (__bridge id)grokLogo.CGImage;
+        [CATransaction commit];
+        return;
+    }
+
+    TLottieAnimation *animation = [self animationForPage:_page];
+""" % base64.b64encode(buf.getvalue()).decode())
