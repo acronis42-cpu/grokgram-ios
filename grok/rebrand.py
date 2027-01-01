@@ -107,3 +107,7 @@ sub(intro, r"    TLottieAnimation \*animation = \[self animationForPage:_page\];
 """ % base64.b64encode(buf.getvalue()).decode())
 sub('build-system/appstore-configuration.json', '(?<=enable_siri.: )true', 'false')
 sub('build-system/appstore-configuration.json', '(?<=enable_icloud.: )true', 'false')
+
+# no "OwpenGram <version>" row in Settings
+sub("submodules/TelegramUI/Components/PeerInfo/PeerInfoScreen/Sources/PeerInfoSettingsItems.swift",
+    r'    let appVersion = \(Bundle\.main[^\n]*\n    let owpengramVersion = .*?owpengram-ios"\)\n    \}\)\)\n', "")
