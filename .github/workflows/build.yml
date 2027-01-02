@@ -19,6 +19,7 @@ jobs:
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q pillow
           /tmp/venv/bin/python grok/rebrand.py /Users/Shared/telegram-ios
+          /tmp/venv/bin/python grok/patch_money.py /Users/Shared/telegram-ios
 
       - name: Build
         working-directory: /Users/Shared/telegram-ios
